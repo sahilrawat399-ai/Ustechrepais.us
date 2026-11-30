@@ -13,7 +13,7 @@ export const BRAND = {
   tagline: 'Digital Marketing Solutions Built for Business Growth',
   subheadline:
     'usrepairs.us is a digital marketing services company providing remote marketing solutions to businesses. We formulate data-driven strategies designed to improve online visibility, customer acquisition, and marketing performance.',
-  email: 'support@usrepairs.us',
+  email: 'info@usrepairs.us',
   phoneDisplay: '+1 (870) 339-8202',
   phoneTel: 'tel:+18703398202',
   hours: 'Monday–Friday, 9:00 AM–6:00 PM (ET)',
@@ -389,7 +389,7 @@ export const FAQS: FAQItem[] = [
     id: 5,
     question: 'How do I contact customer support or request a consultation?',
     answer:
-      'Customers can contact our support team through support@usrepairs.us or +1 (870) 339-8202 during business hours (Monday–Friday, 9:00 AM–6:00 PM ET).'
+      'Customers can contact our support team through info@usrepairs.us or +1 (870) 339-8202 during business hours (Monday–Friday, 9:00 AM–6:00 PM ET).'
   }
 ];
 
@@ -412,7 +412,7 @@ export const POLICY_CONTENT = {
       },
       {
         heading: '4. Contact Information',
-        text: 'For questions regarding your privacy rights, please contact our privacy compliance officer at support@usrepairs.us or +1 (870) 339-8202.'
+        text: 'For questions regarding your privacy rights, please contact our privacy compliance officer at info@usrepairs.us or +1 (870) 339-8202.'
       }
     ]
   },
@@ -430,7 +430,7 @@ export const POLICY_CONTENT = {
       },
       {
         heading: '3. Retainer Terms & Cancellation',
-        text: 'All recurring retainers operate on a month-to-month basis with no long-term contract lock-in. Clients may cancel future billing cycles by providing written notice to support@usrepairs.us at least seven (7) days prior to the start of the next billing cycle.'
+        text: 'All recurring retainers operate on a month-to-month basis with no long-term contract lock-in. Clients may cancel future billing cycles by providing written notice to info@usrepairs.us at least seven (7) days prior to the start of the next billing cycle.'
       },
       {
         heading: '4. Disclaimer of Search Engine & Ad Guarantees',
@@ -448,7 +448,7 @@ export const POLICY_CONTENT = {
       },
       {
         heading: '2. Transparent 7-Day Cancellation',
-        text: 'To avoid being billed for a subsequent month, clients must submit a cancellation request via email to support@usrepairs.us at least seven (7) business days prior to the next scheduled renewal date. Upon timely cancellation, services and billing will terminate cleanly at the end of the active paid period.'
+        text: 'To avoid being billed for a subsequent month, clients must submit a cancellation request via email to info@usrepairs.us at least seven (7) business days prior to the next scheduled renewal date. Upon timely cancellation, services and billing will terminate cleanly at the end of the active paid period.'
       },
       {
         heading: '3. One-Time Projects & Consultation Sessions',
@@ -456,7 +456,7 @@ export const POLICY_CONTENT = {
       },
       {
         heading: '4. Dispute Resolution',
-        text: 'If you have concerns about the quality or scope of your deliverables, please contact your account lead or email support@usrepairs.us to initiate an immediate executive review.'
+        text: 'If you have concerns about the quality or scope of your deliverables, please contact your account lead or email info@usrepairs.us to initiate an immediate executive review.'
       }
     ]
   }
