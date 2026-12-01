@@ -9,7 +9,7 @@ import {
   Calendar,
   Activity
 } from 'lucide-react';
-import { BRAND } from '../data/content';
+import { BRAND, BUSINESS_IDENTITY } from '../data/content';
 
 interface HeroProps {
   onRequestAudit: () => void;
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({ onRequestAudit, onBookConsultation }
                     Month-to-Month Retainers
                   </h4>
                   <p className="text-[11px] text-[#A1AABD] mt-0.5">
-                    Flexible arrangements with simple 7-day cancellation.
+                    Flexible arrangements with {BUSINESS_IDENTITY.cancellationNoticeText} cancellation notice.
                   </p>
                 </div>
               </div>

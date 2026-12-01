@@ -2,22 +2,31 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, MessageSquare } from 'lucide-react';
 import { FAQS, BRAND } from '../data/content';
+import { AppRoute } from '../types';
 
 interface FAQSectionProps {
   onAskDirectly: () => void;
-  onOpenRefundPolicy: () => void;
+  onNavigateRoute: (path: AppRoute) => void;
 }
 
-export const FAQSection: React.FC<FAQSectionProps> = ({ onAskDirectly, onOpenRefundPolicy }) => {
+export const FAQSection: React.FC<FAQSectionProps> = ({
+  onAskDirectly,
+  onNavigateRoute
+}) => {
   const [openId, setOpenId] = useState<number | null>(1);
 
   const toggleAccordion = (id: number) => {
     setOpenId(openId === id ? null : id);
   };
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigateRoute(path);
+  };
+
   return (
     <section id="faq" className="py-24 bg-[#101522] border-t border-white/10 relative overflow-hidden">
-      {/* Background radial ambient accent */}
       <div className="absolute top-1/2 left-1/4 w-[450px] h-[450px] bg-[#4F8CFF]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -36,12 +45,12 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onAskDirectly, onOpenRef
             Frequently Asked Questions
           </h2>
           <p className="text-base sm:text-lg text-[#A1AABD] leading-relaxed max-w-2xl mx-auto">
-            Is search marketing or social scaling new to your business? Here are simple, transparent
-            explanations of how we manage budgets and deliver results.
+            Clear, transparent answers about our legal identity, remote service delivery,
+            month-to-month retainers, and cancellation terms.
           </p>
         </motion.div>
 
-        {/* Accordion List with Smooth Height Transition */}
+        {/* Accordion List */}
         <div className="space-y-3.5 mb-14">
           {FAQS.map((faq) => {
             const isOpen = openId === faq.id;
@@ -85,14 +94,37 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onAskDirectly, onOpenRef
                     >
                       <div className="px-6 pb-6 pt-1 text-xs sm:text-sm text-[#A1AABD] leading-relaxed border-t border-white/5">
                         <p>{faq.answer}</p>
+                        {faq.id === 1 && (
+                          <div className="mt-3">
+                            <a
+                              href="/about"
+                              onClick={(e) => handleLinkClick(e, '/about')}
+                              className="text-xs font-semibold text-[#39D5FF] hover:underline"
+                            >
+                              Read Full About &amp; Leadership Page →
+                            </a>
+                          </div>
+                        )}
                         {faq.id === 4 && (
                           <div className="mt-3">
-                            <button
-                              onClick={onOpenRefundPolicy}
-                              className="text-xs font-semibold text-[#39D5FF] hover:underline cursor-pointer"
+                            <a
+                              href="/refund-policy"
+                              onClick={(e) => handleLinkClick(e, '/refund-policy')}
+                              className="text-xs font-semibold text-[#39D5FF] hover:underline"
                             >
-                              View Full Refund & Cancellation Policy →
-                            </button>
+                              View Full Refund &amp; Cancellation Policy →
+                            </a>
+                          </div>
+                        )}
+                        {faq.id === 5 && (
+                          <div className="mt-3">
+                            <a
+                              href="/contact"
+                              onClick={(e) => handleLinkClick(e, '/contact')}
+                              className="text-xs font-semibold text-[#39D5FF] hover:underline"
+                            >
+                              Visit Dedicated Contact Page →
+                            </a>
                           </div>
                         )}
                       </div>
@@ -104,7 +136,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onAskDirectly, onOpenRef
           })}
         </div>
 
-        {/* Below FAQ Box with hover physics */}
+        {/* Below FAQ Box */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -118,10 +150,10 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onAskDirectly, onOpenRef
             </div>
             <div>
               <h4 className="text-sm font-bold text-white">
-                Have another question not covered in our resources guidelines?
+                Have another question about our services or terms?
               </h4>
               <p className="text-xs text-[#A1AABD] mt-0.5">
-                Reach our strategy desk directly via {BRAND.email} or {BRAND.phoneDisplay}.
+                Reach our team directly via {BRAND.email} or {BRAND.phoneDisplay}.
               </p>
             </div>
           </div>

@@ -1,3 +1,58 @@
+export type AppRoute =
+  | '/'
+  | '/about'
+  | '/contact'
+  | '/privacy-policy'
+  | '/terms'
+  | '/refund-policy';
+
+export interface BusinessIdentity {
+  legalName: string;
+  tradeName: string;
+  entityType: string;
+  registrationState: string;
+  formationDate: string;
+  einReference: string;
+  streetAddress: string;
+  city: string;
+  state: string;
+  zip: string;
+  founderName: string;
+  founderRole: string;
+  founderBio: string;
+  founderPhoto: string;
+  cancellationNoticeDays: number;
+  cancellationNoticeText: string;
+  governingLawState: string;
+}
+
+export interface SocialProfile {
+  id: 'linkedin' | 'instagram' | 'facebook';
+  label: string;
+  url: string;
+}
+
+export interface LegalSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface LegalPageContent {
+  title: string;
+  subtitle: string;
+  lastUpdated: string;
+  effectiveDate: string;
+  sections: LegalSection[];
+}
+
+export interface PageMetadata {
+  title: string;
+  description: string;
+  path: AppRoute;
+}
+
 export interface DigitalService {
   id: string;
   title: string;
@@ -40,6 +95,27 @@ export interface FAQItem {
   id: number;
   question: string;
   answer: string;
+}
+
+export interface ContactFormData {
+  fullName: string;
+  email: string;
+  phone: string;
+  companyName: string;
+  inquiryCategory: string;
+  serviceInterested: string;
+  message: string;
+}
+
+export interface ContactReceipt {
+  referenceId: string;
+  submittedAt: string;
+  fullName: string;
+  email: string;
+  phone?: string;
+  companyName?: string;
+  inquiryCategory: string;
+  serviceInterested: string;
 }
 
 export interface AuditFormData {
@@ -87,4 +163,21 @@ export interface BookingReceipt {
   sessionTime: string;
   topic: string;
   advisor: string;
+}
+
+export interface ClientTestimonial {
+  id: string;
+  clientName: string;
+  roleOrCompany: string;
+  industry: string;
+  quote: string;
+}
+
+export interface CaseStudyItem {
+  id: string;
+  clientIndustry: string;
+  title: string;
+  challenge: string;
+  execution: string;
+  outcome: string;
 }

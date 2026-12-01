@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, type Variants } from 'motion/react';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
-import { PRICING_PLANS } from '../data/content';
+import { PRICING_PLANS, BUSINESS_IDENTITY } from '../data/content';
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string) => void;
@@ -200,7 +200,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
             Advertising platform spend (Google/Meta) is paid directly by the client to ad platforms.
           </p>
           <p className="text-white font-medium">
-            Retainers operate on flexible month-to-month terms with a simple 7-day cancellation notice.
+            Retainers operate on flexible month-to-month terms with a consistent {BUSINESS_IDENTITY.cancellationNoticeText} cancellation notice.
           </p>
         </motion.div>
       </div>
