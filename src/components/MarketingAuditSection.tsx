@@ -34,6 +34,7 @@ export const MarketingAuditSection: React.FC<MarketingAuditSectionProps> = ({
 
   const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedReceipt, setSubmittedReceipt] = useState<AuditReceipt | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [copiedTicket, setCopiedTicket] = useState(false);
@@ -83,43 +84,51 @@ export const MarketingAuditSection: React.FC<MarketingAuditSectionProps> = ({
     return Object.keys(errors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (honeypot) return; // Silent bot drop
+    setSubmitError(null);
+    if (honeypot) return;
 
     if (!validate()) return;
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      const randNum = Math.floor(1000 + Math.random() * 9000);
-      const receipt: AuditReceipt = {
-        ticketNumber: `AUDIT-2026-${randNum}`,
-        submittedAt: new Date().toLocaleString('en-US', {
-          dateStyle: 'medium',
-          timeStyle: 'short'
-        }),
-        businessName: formData.businessName,
-        businessWebsite: formData.businessWebsite,
-        contactName: formData.fullName,
-        email: formData.email,
-        phone: formData.phone,
-        primaryGoal: formData.primaryGoal,
-        monthlyBudget: formData.monthlyBudget,
-        reviewWindow: 'Within 1 Business Day (24h SLA)'
-      };
+    try {
+      const response = await fetch('/api/audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          honeypot
+        })
+      });
 
-      try {
-        const stored = JSON.parse(localStorage.getItem('usrepairs_audits') || '[]');
-        stored.push(receipt);
-        localStorage.setItem('usrepairs_audits', JSON.stringify(stored));
-      } catch (err) {
-        console.error('Failed to store audit locally', err);
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.ok) {
+        setSubmitError(
+          payload?.error || 'Unable to submit your audit request. Please try again or email info@usrepairs.us.'
+        );
+        setIsSubmitting(false);
+        return;
       }
 
-      setSubmittedReceipt(receipt);
+      setSubmittedReceipt({
+        ticketNumber: payload.ticketNumber,
+        submittedAt: payload.submittedAt,
+        businessName: payload.businessName,
+        businessWebsite: payload.businessWebsite,
+        contactName: payload.contactName,
+        email: payload.email,
+        phone: payload.phone,
+        primaryGoal: payload.primaryGoal,
+        monthlyBudget: payload.monthlyBudget,
+        reviewWindow: payload.reviewWindow
+      });
+    } catch {
+      setSubmitError('Network error submitting your audit request. Please try again.');
+    } finally {
       setIsSubmitting(false);
-    }, 850);
+    }
   };
 
   const handleCopyTicket = (ticketNum: string) => {
@@ -149,7 +158,7 @@ export const MarketingAuditSection: React.FC<MarketingAuditSectionProps> = ({
           </h2>
           <p className="text-base sm:text-lg text-[#A1AABD] leading-relaxed">
             Looking to assess your existing digital presence, search visibility, and marketing performance?
-            Request your free marketing audit and receive a customized search gap & positioning report.
+            Request your free marketing audit and receive a customized search gap &amp; positioning report.
           </p>
         </motion.div>
 
@@ -161,6 +170,12 @@ export const MarketingAuditSection: React.FC<MarketingAuditSectionProps> = ({
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto bg-[#141B2A] rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl glow-card"
         >
+          {submitError && (
+            <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-400/30 flex items-start gap-2.5 text-xs text-red-200">
+              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
           <AnimatePresence mode="wait">
             {submittedReceipt ? (
               <motion.div

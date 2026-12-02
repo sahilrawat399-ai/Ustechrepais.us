@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowLeft, FileText, Mail, Phone, Building2 } from 'lucide-react';
+import { ArrowLeft, FileText, Mail, Phone, Building2, AlertCircle } from 'lucide-react';
 import { AppRoute, LegalPageContent } from '../types';
-import { BRAND, BUSINESS_IDENTITY } from '../data/content';
+import { BRAND, BUSINESS_IDENTITY, FULL_REGISTERED_ADDRESS } from '../data/content';
 
 interface LegalPageLayoutProps {
   content: LegalPageContent;
@@ -16,12 +16,9 @@ export const LegalPageLayout: React.FC<LegalPageLayoutProps> = ({
   onNavigate,
   bannerNotice
 }) => {
-  const fullAddress = `${BUSINESS_IDENTITY.streetAddress}, ${BUSINESS_IDENTITY.city}, ${BUSINESS_IDENTITY.state} ${BUSINESS_IDENTITY.zip}`;
-
   const legalLinks: { path: AppRoute; label: string }[] = [
     { path: '/privacy-policy', label: 'Privacy Policy' },
-    { path: '/terms', label: 'Terms & Conditions' },
-    { path: '/refund-policy', label: 'Refund & Cancellation Policy' }
+    { path: '/terms-and-conditions', label: 'Terms & Conditions' }
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
@@ -68,9 +65,9 @@ export const LegalPageLayout: React.FC<LegalPageLayoutProps> = ({
             <FileText className="w-4 h-4" />
             <span>{BUSINESS_IDENTITY.legalName}</span>
             <span className="text-white/30" aria-hidden="true">·</span>
-            <span>d/b/a {BUSINESS_IDENTITY.tradeName}</span>
+            <span>{BUSINESS_IDENTITY.tradeName}</span>
             <span className="text-white/30" aria-hidden="true">·</span>
-            <span>Effective {content.effectiveDate}</span>
+            <span>Effective Date: {content.effectiveDate}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3 [text-wrap:balance]">
@@ -86,17 +83,17 @@ export const LegalPageLayout: React.FC<LegalPageLayoutProps> = ({
               <div>
                 <span className="text-white font-semibold block">Operating Entity</span>
                 <span>
-                  {BUSINESS_IDENTITY.legalName} ({BUSINESS_IDENTITY.registrationState} LLC)
+                  {BUSINESS_IDENTITY.legalName} ({BUSINESS_IDENTITY.registrationState})
                 </span>
               </div>
             </div>
             <div>
-              <span className="text-white font-semibold block">Registered Address</span>
-              <span>{fullAddress}</span>
+              <span className="text-white font-semibold block">Registered Business Address</span>
+              <span>{FULL_REGISTERED_ADDRESS}</span>
             </div>
             <div>
-              <span className="text-white font-semibold block">Last Updated</span>
-              <span>{content.lastUpdated}</span>
+              <span className="text-white font-semibold block">Effective Date</span>
+              <span>{content.effectiveDate}</span>
             </div>
           </div>
         </header>
@@ -153,10 +150,7 @@ export const LegalPageLayout: React.FC<LegalPageLayoutProps> = ({
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph, pIdx) => (
-                  <p
-                    key={pIdx}
-                    className="text-sm text-[#A1AABD] leading-relaxed"
-                  >
+                  <p key={pIdx} className="text-sm text-[#A1AABD] leading-relaxed">
                     {paragraph}
                   </p>
                 ))}
@@ -167,20 +161,28 @@ export const LegalPageLayout: React.FC<LegalPageLayoutProps> = ({
                     ))}
                   </ul>
                 )}
+                {section.noteForReview && (
+                  <div className="mt-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-start gap-2.5 text-xs text-amber-200">
+                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Policy Note:</strong> {section.noteForReview}
+                    </span>
+                  </div>
+                )}
               </section>
             ))}
 
             {/* Bottom Contact CTA */}
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="text-xs text-[#A1AABD]">
-                Need assistance or want to submit a formal billing/privacy request?
+                Need assistance or want to submit a formal inquiry?
               </div>
               <a
                 href="/contact"
                 onClick={(e) => handleLinkClick(e, '/contact')}
                 className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl gradient-blue-cyan text-[#080B14] font-bold text-xs whitespace-nowrap"
               >
-                Contact {BUSINESS_IDENTITY.tradeName}
+                Contact {BUSINESS_IDENTITY.legalName}
               </a>
             </div>
           </article>

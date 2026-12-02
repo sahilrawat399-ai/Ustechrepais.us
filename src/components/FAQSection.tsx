@@ -97,22 +97,22 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
                         {faq.id === 1 && (
                           <div className="mt-3">
                             <a
-                              href="/about"
-                              onClick={(e) => handleLinkClick(e, '/about')}
+                              href="/about-us"
+                              onClick={(e) => handleLinkClick(e, '/about-us')}
                               className="text-xs font-semibold text-[#39D5FF] hover:underline"
                             >
-                              Read Full About &amp; Leadership Page →
+                              Read About US REPAIRS LLC →
                             </a>
                           </div>
                         )}
                         {faq.id === 4 && (
                           <div className="mt-3">
                             <a
-                              href="/refund-policy"
-                              onClick={(e) => handleLinkClick(e, '/refund-policy')}
+                              href="/terms-and-conditions"
+                              onClick={(e) => handleLinkClick(e, '/terms-and-conditions')}
                               className="text-xs font-semibold text-[#39D5FF] hover:underline"
                             >
-                              View Full Refund &amp; Cancellation Policy →
+                              View Full Terms &amp; Conditions →
                             </a>
                           </div>
                         )}

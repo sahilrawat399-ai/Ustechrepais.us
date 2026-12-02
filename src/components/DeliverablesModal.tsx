@@ -114,7 +114,7 @@ export const DeliverablesModal: React.FC<DeliverablesModalProps> = ({
             <div className="p-6 bg-[#141B2A] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-[#A1AABD]">
                 <ShieldCheck className="w-4 h-4 text-[#39D5FF]" />
-                <span>Month-to-month retainers · No long-term lock-in</span>
+                <span>Remote electronic delivery · Clear written scope</span>
               </div>
 
               <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -129,11 +129,11 @@ export const DeliverablesModal: React.FC<DeliverablesModalProps> = ({
                   whileTap={{ scale: 0.96 }}
                   onClick={() => {
                     onClose();
-                    onRequestService(service.title);
+                    onRequestService(service.contactServiceOption);
                   }}
                   className="w-1/2 sm:w-auto px-5 py-2.5 rounded-xl gradient-blue-cyan text-[#080B14] text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
                 >
-                  <span>Request Service</span>
+                  <span>Get a Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </div>

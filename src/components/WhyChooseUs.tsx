@@ -113,8 +113,8 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
           </div>
 
           <a
-            href="/about"
-            onClick={(e) => handleRouteClick(e, '/about')}
+            href="/about-us"
+            onClick={(e) => handleRouteClick(e, '/about-us')}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 hover:bg-white/10 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
           >
             <span>Read Full Company Story</span>
@@ -175,8 +175,8 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
           </motion.button>
 
           <a
-            href="/about"
-            onClick={(e) => handleRouteClick(e, '/about')}
+            href="/about-us"
+            onClick={(e) => handleRouteClick(e, '/about-us')}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm transition-colors"
           >
             <span>Meet Leadership &amp; Full About Page</span>

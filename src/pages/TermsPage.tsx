@@ -11,7 +11,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
   return (
     <LegalPageLayout
       content={TERMS_PAGE}
-      currentPath="/terms"
+      currentPath="/terms-and-conditions"
       onNavigate={onNavigate}
     />
   );

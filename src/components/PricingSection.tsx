@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, type Variants } from 'motion/react';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
-import { PRICING_PLANS, BUSINESS_IDENTITY } from '../data/content';
+import { PRICING_PLANS, BUSINESS_IDENTITY, BRAND } from '../data/content';
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string) => void;
@@ -29,12 +29,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
 
   return (
     <section id="pricing" className="py-24 bg-[#080B14] relative overflow-hidden">
-      {/* Background radial ambient lights */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#4F8CFF]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-[#39D5FF]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -43,18 +41,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
           className="max-w-3xl mx-auto text-center mb-16"
         >
           <div className="text-xs font-semibold text-[#39D5FF] tracking-wider uppercase mb-3">
-            Transparent Pricing Plans
+            Transparent Pricing Plans (USD)
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4 [text-wrap:balance]">
-            Digital Marketing Pricing Plans
+            Digital Marketing Pricing Packages
           </h2>
           <p className="text-base sm:text-lg text-[#A1AABD] leading-relaxed">
-            Our approach focuses on structured execution, transparent deliverables, and
-            continuous performance optimization with no hidden fees or long-term lock-ins.
+            Clear US dollar packages with defined deliverables. Custom service pricing can also
+            be discussed directly with our team to fit your scope and growth objectives.
           </p>
         </motion.div>
 
-        {/* 4 Pricing Cards Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -82,15 +79,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                     : 'bg-[#101522] border border-white/10'
                 }`}
               >
-                {/* Popular Badge */}
                 {plan.badge && (
-                  <motion.div
-                    animate={{ scale: [1, 1.05, 1] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute -top-3.5 left-1/2 -translate-x-1/2 gradient-blue-cyan text-[#080B14] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md"
-                  >
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 gradient-blue-cyan text-[#080B14] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md whitespace-nowrap">
                     {plan.badge}
-                  </motion.div>
+                  </div>
                 )}
 
                 <div>
@@ -105,13 +97,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                     {plan.description}
                   </p>
 
-                  {/* Price */}
                   <div className="py-4 px-4 rounded-xl bg-white/[0.03] border border-white/5 mb-6">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-3xl font-extrabold font-mono text-white">
+                      <span className="text-2xl sm:text-3xl font-extrabold font-mono text-white">
                         {plan.price}
                       </span>
-                      {plan.price !== 'Custom Pricing' && (
+                      {plan.price !== 'Custom Quote' && (
                         <span className="text-xs text-[#A1AABD]">/ month</span>
                       )}
                     </div>
@@ -120,11 +111,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                     </span>
                   </div>
 
-                  {/* Included Services */}
                   <div className="space-y-4 mb-6">
                     <div>
                       <span className="text-[11px] font-bold text-white uppercase tracking-wider block mb-2">
-                        Included Services
+                        What&apos;s Included
                       </span>
                       <ul className="space-y-2">
                         {plan.includedServices.map((item, idx) => (
@@ -136,10 +126,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                       </ul>
                     </div>
 
-                    {/* Deliverables & Reporting */}
                     <div className="pt-3 border-t border-white/5">
                       <span className="text-[11px] font-bold text-[#A1AABD] uppercase tracking-wider block mb-2">
-                        Deliverables & Reporting
+                        Deliverables &amp; Reporting
                       </span>
                       <ul className="space-y-2">
                         {plan.deliverables.map((item, idx) => (
@@ -153,7 +142,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                   </div>
                 </div>
 
-                {/* Plan Button */}
                 <div className="pt-4 border-t border-white/10">
                   <motion.button
                     whileHover={{ scale: 1.03 }}
@@ -167,10 +155,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
                   >
                     <span>
                       {plan.id === 'custom'
-                        ? 'Contact Us for Custom Scope'
-                        : plan.id === 'starter'
-                        ? 'Get Started with Starter'
-                        : `Select ${plan.name} Plan`}
+                        ? 'Get a Custom Quote'
+                        : `Get a Quote — ${plan.name}`}
                     </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </motion.button>
@@ -180,27 +166,26 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
           })}
         </motion.div>
 
-        {/* Digital Delivery & Retainer Terms Box */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="max-w-4xl mx-auto p-6 rounded-2xl bg-[#141B2A] border border-white/10 text-xs text-[#A1AABD] leading-relaxed shadow-lg"
+          className="max-w-4xl mx-auto p-6 rounded-2xl bg-[#141B2A] border border-white/10 text-xs text-[#A1AABD] leading-relaxed shadow-lg space-y-2"
         >
-          <div className="flex items-center gap-2 text-sm font-bold text-white mb-2">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
             <ShieldCheck className="w-4 h-4 text-[#39D5FF]" />
-            <span>Digital Delivery & Retainer Terms</span>
+            <span>Transparent Billing, Electronic Delivery &amp; Custom Quotes</span>
           </div>
-          <p className="mb-2">
-            All services are delivered 100% remotely through email, scheduled video consultations,
-            digital performance reports, marketing platforms, and shared cloud workspaces.
+          <p>
+            All services from {BUSINESS_IDENTITY.legalName} ({BUSINESS_IDENTITY.tradeName}) are
+            stated in US dollars (USD) and delivered remotely through email, scheduled online
+            meetings, digital reports, and shared workspaces.
           </p>
-          <p className="mb-2">
-            Advertising platform spend (Google/Meta) is paid directly by the client to ad platforms.
-          </p>
-          <p className="text-white font-medium">
-            Retainers operate on flexible month-to-month terms with a consistent {BUSINESS_IDENTITY.cancellationNoticeText} cancellation notice.
+          <p>
+            Any direct advertising spend on Google Ads or Meta Ads is paid separately by the client
+            to those advertising platforms. Custom service pricing can be discussed directly with
+            our team at {BRAND.email} before purchase.
           </p>
         </motion.div>
       </div>

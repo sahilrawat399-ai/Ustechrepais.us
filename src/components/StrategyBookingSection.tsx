@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import {
-  CheckCircle2,
-  ArrowRight
-} from 'lucide-react';
+import { CheckCircle2, ArrowRight, AlertCircle } from 'lucide-react';
 import { BookingFormData, BookingReceipt } from '../types';
 
 export const StrategyBookingSection: React.FC = () => {
@@ -18,6 +15,7 @@ export const StrategyBookingSection: React.FC = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmedReceipt, setConfirmedReceipt] = useState<BookingReceipt | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -37,40 +35,45 @@ export const StrategyBookingSection: React.FC = () => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     if (!validate()) return;
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      const randId = Math.floor(100 + Math.random() * 900);
-      const receipt: BookingReceipt = {
-        bookingId: `CALL-2026-${randId}`,
-        bookedAt: new Date().toLocaleString('en-US', {
-          dateStyle: 'medium',
-          timeStyle: 'short'
-        }),
-        clientName: formData.name,
-        businessWebsite: formData.businessWebsite,
-        email: formData.email,
-        sessionDate: formData.preferredDate,
-        sessionTime: formData.preferredTime,
-        topic: formData.consultationTopic,
-        advisor: 'Senior Strategy Consultant'
-      };
+    try {
+      const response = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
 
-      try {
-        const stored = JSON.parse(localStorage.getItem('usrepairs_calls') || '[]');
-        stored.push(receipt);
-        localStorage.setItem('usrepairs_calls', JSON.stringify(stored));
-      } catch (err) {
-        console.error('Failed to store call locally', err);
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload?.ok) {
+        setSubmitError(
+          payload?.error || 'Unable to submit booking request. Please try again or email info@usrepairs.us.'
+        );
+        setIsSubmitting(false);
+        return;
       }
 
-      setConfirmedReceipt(receipt);
+      setConfirmedReceipt({
+        bookingId: payload.bookingId,
+        bookedAt: payload.bookedAt,
+        clientName: payload.clientName,
+        businessWebsite: payload.businessWebsite,
+        email: payload.email,
+        sessionDate: payload.sessionDate,
+        sessionTime: payload.sessionTime,
+        topic: payload.topic,
+        advisor: payload.advisor
+      });
+    } catch {
+      setSubmitError('Network error submitting booking request. Please try again.');
+    } finally {
       setIsSubmitting(false);
-    }, 750);
+    }
   };
 
   return (
@@ -90,7 +93,7 @@ export const StrategyBookingSection: React.FC = () => {
             One-on-One Advisory
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4 [text-wrap:balance]">
-            Let's Discuss Your Business Growth.
+            Let&apos;s Discuss Your Business Growth.
           </h2>
           <p className="text-base sm:text-lg text-[#A1AABD] leading-relaxed">
             Schedule a strategy consultation to discuss your marketing goals, current challenges,
@@ -105,6 +108,12 @@ export const StrategyBookingSection: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto bg-[#101522] rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl glow-card"
         >
+          {submitError && (
+            <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-400/30 flex items-start gap-2.5 text-xs text-red-200">
+              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
           <AnimatePresence mode="wait">
             {confirmedReceipt ? (
               <motion.div
@@ -120,12 +129,13 @@ export const StrategyBookingSection: React.FC = () => {
                 </div>
 
                 <h3 className="text-2xl font-bold text-white">
-                  Strategy Consultation Scheduled
+                  Strategy Consultation Request Recorded
                 </h3>
 
                 <p className="text-sm text-[#A1AABD] max-w-lg mx-auto leading-relaxed">
-                  Thank you, <strong>{confirmedReceipt.clientName}</strong>. Your video strategy session has been provisioned.
-                  A calendar invitation with private Google Meet coordinates has been sent to <strong>{confirmedReceipt.email}</strong>.
+                  Thank you, <strong>{confirmedReceipt.clientName}</strong>. Your preferred
+                  consultation window has been recorded on our server. Our team will confirm your
+                  session details at <strong>{confirmedReceipt.email}</strong> within one business day.
                 </p>
 
                 <div className="bg-[#141B2A] rounded-2xl p-5 border border-white/10 max-w-md mx-auto text-left space-y-2 text-xs">

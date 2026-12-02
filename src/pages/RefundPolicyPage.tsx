@@ -10,16 +10,16 @@ interface RefundPolicyPageProps {
 
 export const RefundPolicyPage: React.FC<RefundPolicyPageProps> = ({ onNavigate }) => {
   const noticeBanner = (
-    <div className="bg-[#141B2A] border border-[#39D5FF]/30 rounded-2xl p-5 flex items-start gap-3.5 text-xs sm:text-sm text-[#A1AABD]">
-      <Info className="w-5 h-5 text-[#39D5FF] shrink-0 mt-0.5" />
+    <div className="bg-[#141B2A] border border-amber-400/30 rounded-2xl p-5 flex items-start gap-3.5 text-xs sm:text-sm text-[#A1AABD]">
+      <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
       <div className="space-y-1">
         <div className="font-bold text-white">
-          Standardized Cancellation Notice: {BUSINESS_IDENTITY.cancellationNoticeText} Prior to Renewal
+          Written Cancellation &amp; Refund Policy Guidelines ({BUSINESS_IDENTITY.legalName})
         </div>
         <p className="leading-relaxed">
-          All recurring monthly retainers at {BUSINESS_IDENTITY.tradeName} ({BUSINESS_IDENTITY.legalName}) follow a single consistent{' '}
-          <strong className="text-white">{BUSINESS_IDENTITY.cancellationNoticeText}</strong> written
-          cancellation notice window prior to the next scheduled billing date.
+          All cancellation timelines and refund eligibility rules are confirmed in each client&apos;s
+          written service agreement before purchase. Notice periods and specific refund eligibility
+          terms are subject to confirmation by {BUSINESS_IDENTITY.legalName}.
         </p>
       </div>
     </div>

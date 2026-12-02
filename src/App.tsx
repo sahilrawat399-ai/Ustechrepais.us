@@ -17,6 +17,8 @@ import { Footer } from './components/Footer';
 import { DeliverablesModal } from './components/DeliverablesModal';
 import { ConsultationModal } from './components/ConsultationModal';
 import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { PricingPage } from './pages/PricingPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -26,11 +28,17 @@ import { AppRoute, DigitalService } from './types';
 
 function normalizePath(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/about' || clean === '/about-us') {
+    return '/about-us';
+  }
+  if (clean === '/terms' || clean === '/terms-and-conditions') {
+    return '/terms-and-conditions';
+  }
   if (
-    clean === '/about' ||
+    clean === '/services' ||
+    clean === '/pricing' ||
     clean === '/contact' ||
     clean === '/privacy-policy' ||
-    clean === '/terms' ||
     clean === '/refund-policy'
   ) {
     return clean;
@@ -46,9 +54,11 @@ export default function App() {
     useState<DigitalService | null>(null);
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
 
-  // States to pass down prefilled selections
-  const [targetAuditService, setTargetAuditService] = useState<string>('');
-  const [targetAuditPlan, setTargetAuditPlan] = useState<string>('');
+  // States to pass down prefilled quote/audit selections
+  const [quotePrefill, setQuotePrefill] = useState<{ service: string; note: string }>({
+    service: '',
+    note: ''
+  });
 
   // Sync browser back/forward navigation
   useEffect(() => {
@@ -116,30 +126,54 @@ export default function App() {
     }
   }, [currentRoute]);
 
-  const handleRequestServiceFromCard = (serviceTitle: string) => {
-    setTargetAuditService(serviceTitle);
-    navigateSection('contact');
+  const handleRequestQuote = (serviceOption: string, note = '') => {
+    setQuotePrefill({ service: serviceOption, note });
+    navigateRoute('/contact');
   };
 
   const handleSelectPricingPlan = (planName: string) => {
-    setTargetAuditPlan(planName);
-    navigateSection('contact');
+    setQuotePrefill({
+      service: 'Other',
+      note: `Requesting a quote for the ${planName} package.`
+    });
+    navigateRoute('/contact');
   };
 
   const renderPage = () => {
     switch (currentRoute) {
-      case '/about':
+      case '/about-us':
         return (
           <AboutPage
             onNavigateRoute={navigateRoute}
-            onNavigateSection={navigateSection}
+            onRequestQuote={handleRequestQuote}
+          />
+        );
+      case '/services':
+        return (
+          <ServicesPage
+            onNavigateRoute={navigateRoute}
+            onRequestQuote={handleRequestQuote}
+            onSelectServiceDeliverables={(service) => setSelectedServiceForDeliverables(service)}
+          />
+        );
+      case '/pricing':
+        return (
+          <PricingPage
+            onNavigateRoute={navigateRoute}
+            onSelectPlanQuote={handleSelectPricingPlan}
           />
         );
       case '/contact':
-        return <ContactPage onNavigateRoute={navigateRoute} />;
+        return (
+          <ContactPage
+            onNavigateRoute={navigateRoute}
+            initialService={quotePrefill.service}
+            initialNote={quotePrefill.note}
+          />
+        );
       case '/privacy-policy':
         return <PrivacyPolicyPage onNavigate={navigateRoute} />;
-      case '/terms':
+      case '/terms-and-conditions':
         return <TermsPage onNavigate={navigateRoute} />;
       case '/refund-policy':
         return <RefundPolicyPage onNavigate={navigateRoute} />;
@@ -158,25 +192,24 @@ export default function App() {
 
             <ServicesSection
               onSelectServiceDeliverables={(service) => setSelectedServiceForDeliverables(service)}
-              onRequestService={handleRequestServiceFromCard}
-              onExplorePackages={() => navigateSection('pricing')}
+              onRequestService={(serviceOption) =>
+                handleRequestQuote(serviceOption, `Requesting a quote for ${serviceOption}.`)
+              }
+              onExploreServices={() => navigateRoute('/services')}
             />
 
             <WhyChooseUs
-              onViewPricing={() => navigateSection('pricing')}
+              onViewPricing={() => navigateRoute('/pricing')}
               onNavigateRoute={navigateRoute}
             />
 
-            <ProcessSection onExplorePlans={() => navigateSection('pricing')} />
+            <ProcessSection onExplorePlans={() => navigateRoute('/pricing')} />
 
             <TrustAndApproachSection onNavigateRoute={navigateRoute} />
 
             <PricingSection onSelectPlan={handleSelectPricingPlan} />
 
-            <MarketingAuditSection
-              initialService={targetAuditService}
-              initialPlan={targetAuditPlan}
-            />
+            <MarketingAuditSection />
 
             <StrategyBookingSection />
 
@@ -200,23 +233,18 @@ export default function App() {
         <Navbar
           currentRoute={currentRoute}
           onNavigateRoute={navigateRoute}
-          onNavigateSection={navigateSection}
-          onOpenConsultation={() => setConsultationModalOpen(true)}
         />
 
         <main className="flex-1">{renderPage()}</main>
 
-        <Footer
-          onNavigateRoute={navigateRoute}
-          onNavigateSection={navigateSection}
-        />
+        <Footer onNavigateRoute={navigateRoute} />
 
         <DeliverablesModal
           service={selectedServiceForDeliverables}
           onClose={() => setSelectedServiceForDeliverables(null)}
-          onRequestService={(title) => {
+          onRequestService={(serviceOption) => {
             setSelectedServiceForDeliverables(null);
-            handleRequestServiceFromCard(title);
+            handleRequestQuote(serviceOption, `Requesting a quote for ${serviceOption}.`);
           }}
         />
 

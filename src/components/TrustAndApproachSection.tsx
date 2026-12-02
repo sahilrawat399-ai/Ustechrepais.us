@@ -139,8 +139,8 @@ export const TrustAndApproachSection: React.FC<TrustAndApproachSectionProps> = (
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="/about"
-                onClick={(e) => handleLinkClick(e, '/about')}
+                href="/about-us"
+                onClick={(e) => handleLinkClick(e, '/about-us')}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white text-xs font-semibold transition-colors"
               >
                 <FileCheck2 className="w-4 h-4 text-[#39D5FF]" />

@@ -1,14 +1,12 @@
 import React from 'react';
 import { Building2, MapPin, Mail, Phone, Clock, ShieldCheck } from 'lucide-react';
-import { BRAND, BUSINESS_IDENTITY } from '../data/content';
+import { BRAND, BUSINESS_IDENTITY, FULL_REGISTERED_ADDRESS } from '../data/content';
 
 interface BusinessIdentityCardProps {
   compact?: boolean;
 }
 
 export const BusinessIdentityCard: React.FC<BusinessIdentityCardProps> = ({ compact = false }) => {
-  const fullAddress = `${BUSINESS_IDENTITY.streetAddress}, ${BUSINESS_IDENTITY.city}, ${BUSINESS_IDENTITY.state} ${BUSINESS_IDENTITY.zip}`;
-
   return (
     <div className="bg-[#141B2A] rounded-2xl border border-white/10 p-6 sm:p-7 space-y-5">
       <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
@@ -18,10 +16,10 @@ export const BusinessIdentityCard: React.FC<BusinessIdentityCardProps> = ({ comp
           </div>
           <div>
             <h3 className="text-base font-bold text-white leading-snug">
-              Registered Business Identity
+              Company Identity &amp; Registration
             </h3>
             <p className="text-xs text-[#A1AABD] mt-0.5">
-              Official entity and contact details for {BUSINESS_IDENTITY.tradeName}
+              Verified entity details for {BUSINESS_IDENTITY.legalName} ({BUSINESS_IDENTITY.tradeName})
             </p>
           </div>
         </div>
@@ -29,45 +27,57 @@ export const BusinessIdentityCard: React.FC<BusinessIdentityCardProps> = ({ comp
 
       <dl className={`grid grid-cols-1 ${compact ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'} gap-4 text-xs`}>
         <div>
-          <dt className="text-[#A1AABD] mb-1">Legal Entity Name</dt>
+          <dt className="text-[#A1AABD] mb-1">Legal Business Name</dt>
           <dd className="font-semibold text-white">{BUSINESS_IDENTITY.legalName}</dd>
         </div>
 
         <div>
-          <dt className="text-[#A1AABD] mb-1">Trade / Brand Name (DBA)</dt>
+          <dt className="text-[#A1AABD] mb-1">Operating Website</dt>
           <dd className="font-semibold text-[#39D5FF]">{BUSINESS_IDENTITY.tradeName}</dd>
         </div>
 
         <div>
-          <dt className="text-[#A1AABD] mb-1">Entity Type & Jurisdiction</dt>
+          <dt className="text-[#A1AABD] mb-1">Entity Type &amp; State</dt>
           <dd className="font-semibold text-white">
-            {BUSINESS_IDENTITY.entityType} · Registered in {BUSINESS_IDENTITY.registrationState}
+            {BUSINESS_IDENTITY.entityType} · {BUSINESS_IDENTITY.registrationState}
           </dd>
         </div>
 
         <div>
-          <dt className="text-[#A1AABD] mb-1">Formation Date</dt>
-          <dd className="font-semibold text-white">{BUSINESS_IDENTITY.formationDate}</dd>
+          <dt className="text-[#A1AABD] mb-1">Founder &amp; Managing Member</dt>
+          <dd className="font-semibold text-white">{BUSINESS_IDENTITY.founderName}</dd>
         </div>
 
         <div>
-          <dt className="text-[#A1AABD] mb-1">Federal Tax ID (EIN)</dt>
-          <dd className="font-semibold text-white">{BUSINESS_IDENTITY.einReference}</dd>
+          <dt className="text-[#A1AABD] mb-1">Business Activity</dt>
+          <dd className="font-semibold text-white">{BRAND.tagline}</dd>
         </div>
 
         <div>
-          <dt className="text-[#A1AABD] mb-1">Founder / Owner</dt>
-          <dd className="font-semibold text-white">
-            {BUSINESS_IDENTITY.founderName} ({BUSINESS_IDENTITY.founderRole})
-          </dd>
+          <dt className="text-[#A1AABD] mb-1">Service Area &amp; Delivery</dt>
+          <dd className="font-semibold text-white">{BRAND.coverageNote}</dd>
         </div>
+
+        {BUSINESS_IDENTITY.registrationNumber ? (
+          <div>
+            <dt className="text-[#A1AABD] mb-1">Filing ID</dt>
+            <dd className="font-semibold text-white">{BUSINESS_IDENTITY.registrationNumber}</dd>
+          </div>
+        ) : null}
+
+        {BUSINESS_IDENTITY.formationDate ? (
+          <div>
+            <dt className="text-[#A1AABD] mb-1">Formation Date</dt>
+            <dd className="font-semibold text-white">{BUSINESS_IDENTITY.formationDate}</dd>
+          </div>
+        ) : null}
 
         <div className={compact ? 'sm:col-span-2' : 'sm:col-span-2 lg:col-span-3'}>
           <dt className="text-[#A1AABD] mb-1 flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-[#39D5FF]" />
             <span>Registered Business Address</span>
           </dt>
-          <dd className="font-semibold text-white">{fullAddress}</dd>
+          <dd className="font-semibold text-white">{FULL_REGISTERED_ADDRESS}</dd>
         </div>
       </dl>
 

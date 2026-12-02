@@ -1,9 +1,11 @@
 export type AppRoute =
   | '/'
-  | '/about'
+  | '/about-us'
+  | '/services'
+  | '/pricing'
   | '/contact'
   | '/privacy-policy'
-  | '/terms'
+  | '/terms-and-conditions'
   | '/refund-policy';
 
 export interface BusinessIdentity {
@@ -11,17 +13,18 @@ export interface BusinessIdentity {
   tradeName: string;
   entityType: string;
   registrationState: string;
-  formationDate: string;
-  einReference: string;
   streetAddress: string;
   city: string;
   state: string;
   zip: string;
+  country: string;
   founderName: string;
   founderRole: string;
   founderBio: string;
   founderPhoto: string;
-  cancellationNoticeDays: number;
+  /** Optional fields left blank unless confirmed by owner; never fabricated */
+  registrationNumber?: string;
+  formationDate?: string;
   cancellationNoticeText: string;
   governingLawState: string;
 }
@@ -37,6 +40,7 @@ export interface LegalSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  noteForReview?: string;
 }
 
 export interface LegalPageContent {
@@ -64,6 +68,7 @@ export interface DigitalService {
   icon: string;
   deliverables: string[];
   keyOutcomes: string[];
+  contactServiceOption: string;
 }
 
 export interface PricingPlan {
@@ -99,23 +104,22 @@ export interface FAQItem {
 
 export interface ContactFormData {
   fullName: string;
+  businessName: string;
   email: string;
   phone: string;
-  companyName: string;
-  inquiryCategory: string;
-  serviceInterested: string;
+  serviceRequired: string;
   message: string;
 }
 
 export interface ContactReceipt {
   referenceId: string;
   submittedAt: string;
+  deliveryMode?: string;
   fullName: string;
+  businessName: string;
   email: string;
-  phone?: string;
-  companyName?: string;
-  inquiryCategory: string;
-  serviceInterested: string;
+  phone: string;
+  serviceRequired: string;
 }
 
 export interface AuditFormData {

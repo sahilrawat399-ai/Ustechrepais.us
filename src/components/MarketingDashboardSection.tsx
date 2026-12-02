@@ -98,9 +98,8 @@ export const MarketingDashboardSection: React.FC = () => {
           {/* Top Control Bar with 4 Months Timeline */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-white/10 gap-4 mb-8">
             <div>
-              <div className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Multi-Channel Attribution Suite</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="text-sm font-bold text-white">
+                Multi-Channel Attribution Suite
               </div>
               <p className="text-xs text-[#A1AABD] mt-0.5">
                 Active Cycle: {current.month} — {current.title}
